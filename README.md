@@ -13,7 +13,7 @@ name: Python
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -34,7 +34,7 @@ name: Python
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 concurrency:
@@ -97,7 +97,7 @@ name: Java
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 permissions:
