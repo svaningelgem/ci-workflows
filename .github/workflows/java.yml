@@ -160,5 +160,12 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ${{ inputs.runner }}
     steps:
-      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: exit 1
+      # An allow-list: a job that never gets a runner can report something other than failure or cancelled.
+      - name: Every job succeeded or was skipped
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          printf '%s\n' "$NEEDS"
+          jobs=$(printf '%s\n' "$NEEDS" | grep -c '^  "')
+          good=$(printf '%s\n' "$NEEDS" | grep -Ec '^    "result": "(success|skipped)"')
+          [ "$good" = "$jobs" ]

@@ -13,6 +13,20 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uvx --from actionlint-py actionlint
 
+  result-step:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Only success and skipped pass
+        run: |
+          for file in python java; do
+            step=$(yq '.jobs.result.steps[0].run' ".github/workflows/$file.yml")
+            NEEDS=$(jq -n '{a: {result: "success"}, b: {result: "skipped"}}') bash -ec "$step"
+            for job in 'result: "failure"' 'result: "cancelled"' 'result: "odd"' 'result: ""' 'result: null' ''; do
+              if NEEDS=$(jq -n "{a: {result: \"success\"}, b: {$job}}") bash -ec "$step"; then exit 1; fi
+            done
+          done
+
   python:
     uses: ./.github/workflows/python.yml
     permissions:
