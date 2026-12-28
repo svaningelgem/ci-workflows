@@ -22,7 +22,7 @@ jobs:
           for file in python java; do
             step=$(yq '.jobs.result.steps[0].run' ".github/workflows/$file.yml")
             NEEDS=$(jq -n '{a: {result: "success"}, b: {result: "skipped"}}') bash -ec "$step"
-            for job in 'result: "failure"' 'result: "cancelled"' 'result: "odd"' 'result: ""' 'result: null' ''; do
+            for job in 'result: "failure"' 'result: "cancelled"' 'result: "abandoned"' 'result: ""' 'result: null' ''; do
               if NEEDS=$(jq -n "{a: {result: \"success\"}, b: {$job}}") bash -ec "$step"; then exit 1; fi
             done
           done

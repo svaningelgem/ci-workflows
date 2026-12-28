@@ -160,7 +160,7 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ${{ inputs.runner }}
     steps:
-      # An allow-list: a job that never gets a runner can report something other than failure or cancelled.
+      # An allow-list: a job that never got a runner reports "abandoned", a result GitHub does not document.
       - name: Every job succeeded or was skipped
         env:
           NEEDS: ${{ toJSON(needs) }}
